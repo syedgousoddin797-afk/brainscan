@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .navbar {
+        display: none !important;
+    }
+    footer {
+        display: none !important;
+    }
+    
+    body {
+        background-color: #B5A8D5;
+        padding-top: 20px;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .card-header h5 {
+        color: white !important;
+    }
+    
+    h2, h5 {
+        color: #211C84;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-secondary {
+        background-color: #7A73D1;
+        border: none;
+        color: white;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #4D55CC;
+    }
+    
+    .form-label {
+        color: #211C84;
+        font-weight: 500;
+    }
+    
+    .form-control:focus {
+        border-color: #4D55CC;
+        box-shadow: 0 0 0 0.25rem rgba(77, 85, 204, 0.25);
+    }
+    
+    .alert-success {
+        background-color: #B5A8D5;
+        border-color: #7A73D1;
+        color: #211C84;
+    }
+    
+    .alert-danger {
+        background-color: #f8d7da;
+        border-color: #f5c2c7;
+        color: #721c24;
+    }
+    
+    strong {
+        color: #211C84;
+    }
+    
+    .page-logo {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+    }
+    
+    .page-logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .page-logo-text h3 {
+        color: #211C84;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+    }
+    
+    .page-logo-text span {
+        color: #4D55CC;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-logo">
+    <div class="page-logo-icon">
+        {% include 'logo.html' %}
+    </div>
+    <div class="page-logo-text">
+        <h3>BrainScan</h3>
+        <span>AI DIAGNOSTICS</span>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">Patient Profile</h2>
+            
+            <!-- Profile Information -->
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person-circle"></i> Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th width="40%">Full Name:</th>
+                                    <td>{{ patient.name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Patient ID:</th>
+                                    <td><span class="badge bg-info">{{ patient.patient_id }}</span></td>
+                                </tr>
+                                <tr>
+                                    <th>Email:</th>
+                                    <td>{{ patient.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Phone:</th>
+                                    <td>{{ patient.phone if patient.phone else 'Not provided' }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th width="40%">Age:</th>
+                                    <td>{{ patient.age }} years</td>
+                                </tr>
+                                <tr>
+                                    <th>Sex:</th>
+                                    <td>{{ patient.sex }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Date of Birth:</th>
+                                    <td>{{ patient.dob }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Registered:</th>
+                                    <td>{{ patient.created_at.strftime('%Y-%m-%d') if patient.created_at else 'N/A' }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-shield-check"></i> Account Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Account Status:</strong> <span class="badge bg-success">Active</span></p>
+                            <p><strong>Role:</strong> {{ patient.role.title() }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Last Login:</strong> {{ patient.last_login.strftime('%Y-%m-%d %H:%M') if patient.last_login else 'Never' }}</p>
+                            <p><strong>Total Scans:</strong> {{ patient.total_scans if patient.total_scans else 0 }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-lightning-charge"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <a href="{{ url_for('patient.history') }}" class="btn btn-outline-primary w-100">
+                                <i class="bi bi-clock-history"></i> View History
+                            </a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <a href="{{ url_for('auth.forgot_password') }}" class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-key"></i> Change Password
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-hospital"></i> Clinic Contact</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong><i class="bi bi-building"></i> Clinic:</strong> {{ clinic_name }}</p>
+                            <p><strong><i class="bi bi-geo-alt"></i> Address:</strong> {{ clinic_address }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="bi bi-telephone"></i> Phone:</strong> {{ clinic_phone }}</p>
+                            <p><strong><i class="bi bi-envelope"></i> Email:</strong> {{ clinic_email }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="mb-4">
+                <a href="{{ url_for('patient.dashboard') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,585 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar hamburger */
+    .navbar {
+        display: none !important;
+    }
+    
+    body {
+        padding-left: 250px;
+        transition: padding-left 0.3s;
+        background-color: #B5A8D5;
+    }
+    
+    /* Sidebar styles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(180deg, #211C84 0%, #4D55CC 100%);
+        padding: 20px 0;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        background-color: white;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .card-title {
+        color: #211C84;
+        font-weight: 600;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+    }
+    
+    .card-header h5 {
+        color: white !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    h2, h5 {
+        color: #211C84;
+    }
+    
+    .sidebar-header {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .sidebar-logo-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-logo-text h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+    }
+    
+    .sidebar-logo-text p {
+        color: rgba(255,255,255,0.8);
+        font-size: 11px;
+        margin: 2px 0 0 0;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar-menu li {
+        margin: 0;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 15px;
+    }
+    
+    .sidebar-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        padding-left: 25px;
+    }
+    
+    .sidebar-menu a.active {
+        background: rgba(255,255,255,0.2);
+        border-left: 4px solid white;
+        padding-left: 16px;
+    }
+    
+    .sidebar-menu a i {
+        margin-right: 12px;
+        font-size: 18px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sidebar-footer a {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .sidebar-footer a:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .sidebar-footer a i {
+        margin-right: 10px;
+    }
+    
+    .profile-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 40px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .profile-avatar i {
+        font-size: 60px;
+        color: #4D55CC;
+    }
+    
+    .profile-name {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .profile-role {
+        font-size: 16px;
+        opacity: 0.9;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+    
+    .info-group {
+        margin-bottom: 20px;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        color: #7f8c8d;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+    
+    .info-value {
+        font-size: 16px;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+    
+    .form-control:focus {
+        border-color: #4D55CC;
+        box-shadow: 0 0 0 0.2rem rgba(77, 85, 204, 0.25);
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 25px;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+    }
+    
+    .stat-icon {
+        font-size: 40px;
+        color: #4D55CC;
+        margin-bottom: 15px;
+    }
+    
+    .stat-number {
+        font-size: 36px;
+        font-weight: 700;
+        color: #211C84;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 13px;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+    
+    #editForm {
+        display: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                {% include 'logo.html' %}
+            </div>
+            <div class="sidebar-logo-text">
+                <h3>BrainScan</h3>
+                <p>AI DIAGNOSTICS</p>
+            </div>
+        </div>
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="{{ url_for('doctor.dashboard') }}">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.upload') }}">
+                <i class="bi bi-upload"></i>
+                <span>Upload MRI</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.patients') }}">
+                <i class="bi bi-people"></i>
+                <span>All Patients</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.profile') }}" class="active">
+                <i class="bi bi-person-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+                <div class="profile-name">{{ doctor.get('name', 'Dr. Admin') }}</div>
+                <div class="profile-role">{{ doctor.get('specialization', 'Medical Practitioner') }}</div>
+            </div>
+            
+            <!-- Statistics Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <div class="stat-number">{{ total_patients }}</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-file-medical-fill"></i>
+                        </div>
+                        <div class="stat-number">{{ total_exams }}</div>
+                        <div class="stat-label">Total Exams</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <div class="stat-number">{{ pending_exams }}</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+                        <div class="stat-number">{{ reviewed_exams }}</div>
+                        <div class="stat-label">Reviewed</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Information (View Mode) -->
+            <div id="viewMode">
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <button class="btn btn-primary" onclick="toggleEditMode()">
+                            <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>Personal Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-group">
+                                    <div class="info-label">Full Name</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-person me-2"></i>{{ doctor.get('name', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Gender</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-gender-ambiguous me-2"></i>{{ doctor.get('gender', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Age</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-calendar-event me-2"></i>{{ doctor.get('age', 'N/A') }} years
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Date of Birth</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-calendar-check me-2"></i>{{ doctor.get('dob', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Email Address</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-envelope me-2"></i>{{ doctor.get('email', 'N/A') }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0"><i class="bi bi-award-fill me-2"></i>Professional Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-group">
+                                    <div class="info-label">Medical Registration Number</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-card-checklist me-2"></i>{{ doctor.get('medical_registration_number', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Specialization</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-briefcase me-2"></i>{{ doctor.get('specialization', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Years of Experience</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-graph-up me-2"></i>{{ doctor.get('years_of_experience', 'N/A') }} years
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Qualifications</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-mortarboard me-2"></i>{{ doctor.get('qualifications', 'N/A') }}
+                                    </div>
+                                </div>
+                                
+                                <div class="info-group">
+                                    <div class="info-label">Member Since</div>
+                                    <div class="info-value">
+                                        <i class="bi bi-calendar-check me-2"></i>{{ doctor.get('created_at').strftime('%B %d, %Y') if doctor.get('created_at') else 'N/A' }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Form -->
+            <div id="editForm">
+                <form method="POST" action="{{ url_for('doctor.profile') }}">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <button type="button" class="btn btn-secondary" onclick="toggleEditMode()">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary ms-2">
+                                <i class="bi bi-check-circle me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>Personal Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="name" name="name" value="{{ doctor.get('name', '') }}" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="gender" class="form-label">Gender</label>
+                                        <select class="form-control" id="gender" name="gender">
+                                            <option value="Male" {% if doctor.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                                            <option value="Female" {% if doctor.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+                                            <option value="Other" {% if doctor.get('gender') == 'Other' %}selected{% endif %}>Other</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="age" class="form-label">Age</label>
+                                        <input type="number" class="form-control" id="age" name="age" value="{{ doctor.get('age', '') }}" min="25" max="100">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="dob" class="form-label">Date of Birth</label>
+                                        <input type="date" class="form-control" id="dob" name="dob" value="{{ doctor.get('dob', '') }}">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="profile_picture" class="form-label">Profile Picture URL</label>
+                                        <input type="text" class="form-control" id="profile_picture" name="profile_picture" value="{{ doctor.get('profile_picture', '') }}" placeholder="https://example.com/image.jpg">
+                                        <small class="text-muted">Optional: Enter a URL to your profile picture</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0"><i class="bi bi-award-fill me-2"></i>Professional Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <label for="medical_registration_number" class="form-label">Medical Registration Number</label>
+                                        <input type="text" class="form-control" id="medical_registration_number" name="medical_registration_number" value="{{ doctor.get('medical_registration_number', '') }}" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="specialization" class="form-label">Specialization</label>
+                                        <input type="text" class="form-control" id="specialization" name="specialization" value="{{ doctor.get('specialization', '') }}" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="years_of_experience" class="form-label">Years of Experience</label>
+                                        <input type="number" class="form-control" id="years_of_experience" name="years_of_experience" value="{{ doctor.get('years_of_experience', '') }}" min="0" max="60">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="qualifications" class="form-label">Qualifications</label>
+                                        <textarea class="form-control" id="qualifications" name="qualifications" rows="4" required>{{ doctor.get('qualifications', '') }}</textarea>
+                                        <small class="text-muted">Enter your degrees and certifications (e.g., MD, MBBS, PhD)</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleEditMode() {
+    const viewMode = document.getElementById('viewMode');
+    const editForm = document.getElementById('editForm');
+    
+    if (viewMode.style.display === 'none') {
+        viewMode.style.display = 'block';
+        editForm.style.display = 'none';
+    } else {
+        viewMode.style.display = 'none';
+        editForm.style.display = 'block';
+    }
+}
+</script>
+{% endblock %}

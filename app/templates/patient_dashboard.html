@@ -1,0 +1,335 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar hamburger */
+    .navbar {
+        display: none !important;
+    }
+    
+    body {
+        padding-left: 250px;
+        transition: padding-left 0.3s;
+    }
+    
+    /* Sidebar styles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(180deg, #211C84 0%, #4D55CC 100%);
+        padding: 20px 0;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    body {
+        background-color: #B5A8D5;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        background-color: white;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .card-title {
+        color: #211C84;
+        font-weight: 600;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+    }
+    
+    .card-header h5 {
+        color: white !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-outline-secondary {
+        border-color: #7A73D1;
+        color: #4D55CC;
+    }
+    
+    .btn-outline-secondary:hover {
+        background-color: #B5A8D5;
+        border-color: #B5A8D5;
+        color: white;
+    }
+    
+    h2, h5 {
+        color: #211C84;
+    }
+    
+    .table {
+        background-color: white;
+    }
+    
+    .badge.bg-success {
+        background-color: #B5A8D5 !important;
+        color: white;
+    }
+    
+    .badge.bg-warning {
+        background-color: #7A73D1 !important;
+        color: white;
+    }
+    
+    .badge.bg-danger {
+        background-color: #f8d7da !important;
+        color: #721c24;
+    }
+    
+    .sidebar-header {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .sidebar-logo-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-logo-text h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+    }
+    
+    .sidebar-logo-text p {
+        color: rgba(255,255,255,0.8);
+        font-size: 11px;
+        margin: 2px 0 0 0;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar-menu li {
+        margin: 0;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 15px;
+    }
+    
+    .sidebar-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        padding-left: 25px;
+    }
+    
+    .sidebar-menu a.active {
+        background: rgba(255,255,255,0.2);
+        border-left: 4px solid white;
+        padding-left: 16px;
+    }
+    
+    .sidebar-menu a i {
+        margin-right: 12px;
+        font-size: 18px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sidebar-footer a {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .sidebar-footer a:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .sidebar-footer a i {
+        margin-right: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                {% include 'logo.html' %}
+            </div>
+            <div class="sidebar-logo-text">
+                <h3>BrainScan</h3>
+                <p>AI DIAGNOSTICS</p>
+            </div>
+        </div>
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="{{ url_for('patient.dashboard') }}" class="active">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('patient.upload') }}">
+                <i class="bi bi-upload"></i>
+                <span>Upload MRI</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('patient.history') }}">
+                <i class="bi bi-clock-history"></i>
+                <span>Scan History</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('patient.profile') }}">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">Patient Dashboard</h2>
+            
+            <!-- Patient Info Card -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Patient Information</h5>
+                            <p class="mb-1"><strong>Name:</strong> {{ patient.name }}</p>
+                            <p class="mb-1"><strong>Patient ID:</strong> {{ patient.patient_id }}</p>
+                            <p class="mb-1"><strong>Age:</strong> {{ patient.age }} years</p>
+                            <p class="mb-1"><strong>Sex:</strong> {{ patient.sex }}</p>
+                            <p class="mb-0"><strong>Email:</strong> {{ patient.email }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Exams -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Recent MRI Scans</h5>
+                </div>
+                <div class="card-body">
+                    {% if exams %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Tumor Type</th>
+                                    <th>Affected Region</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for exam in exams %}
+                                <tr>
+                                    <td>{{ exam.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if exam.tumor_type != 'no_tumor' else 'success' }}">
+                                            {{ exam.tumor_type.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if exam.tumor_type != 'no_tumor' %}
+                                            <i class="bi bi-exclamation-circle text-danger"></i> Brain Region Detected
+                                        {% else %}
+                                            <i class="bi bi-check-circle text-success"></i> No Tumor
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('patient.result', exam_id=exam.exam_id) }}" class="btn btn-sm btn-info me-1">
+                                            <i class="bi bi-eye"></i> View Result
+                                        </a>
+                                        <a href="{{ url_for('patient.download_pdf', exam_id=exam.exam_id) }}" class="btn btn-sm btn-primary">
+                                            <i class="bi bi-download"></i> Download
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                        <h5 class="mt-3 text-muted">No MRI Scans Yet</h5>
+                        <p class="text-muted">Your MRI scans will appear here once uploaded by your doctor</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

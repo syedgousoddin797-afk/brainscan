@@ -1,0 +1,859 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - BrainScan{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar and footer on login page */
+    .navbar, footer {
+        display: none !important;
+    }
+    
+    body {
+        background: #0a1f2e;
+        overflow: hidden;
+        margin: 0;
+        position: relative;
+    }
+    
+    /* Animated Medical Background */
+    .medical-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        background: linear-gradient(135deg, #0a1f2e 0%, #164a5e 50%, #1a6b7a 100%);
+        overflow: hidden;
+    }
+    
+    /* Canvas for background effects */
+    .bg-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    
+    /* Bokeh lights */
+    .bokeh {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(64, 224, 208, 0.4), transparent);
+        filter: blur(30px);
+        animation: float-bokeh var(--duration) ease-in-out infinite;
+        opacity: 0.6;
+    }
+    
+    @keyframes float-bokeh {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+        }
+        50% {
+            transform: translate(var(--tx), var(--ty)) scale(1.2);
+        }
+    }
+    
+    /* Glowing particles */
+    .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: rgba(100, 255, 255, 0.8);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(100, 255, 255, 0.6);
+        animation: drift var(--duration) linear infinite;
+        opacity: 0;
+    }
+    
+    @keyframes drift {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0);
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 0.8;
+        }
+        100% {
+            opacity: 0;
+            transform: translate(var(--tx), var(--ty));
+        }
+    }
+    
+    /* Medical Icons Container */
+    .medical-icon {
+        position: absolute;
+        opacity: 0.15;
+        animation: float-icon var(--duration) ease-in-out infinite;
+        filter: drop-shadow(0 0 20px rgba(64, 224, 208, 0.3));
+    }
+    
+    @keyframes float-icon {
+        0%, 100% {
+            transform: translate(0, 0) rotate(0deg);
+            opacity: 0.15;
+        }
+        50% {
+            transform: translate(var(--tx), var(--ty)) rotate(var(--rotate));
+            opacity: 0.25;
+        }
+    }
+    
+    /* SVG Icon styles */
+    .icon-svg {
+        width: var(--size);
+        height: var(--size);
+        fill: none;
+        stroke: rgba(64, 224, 208, 0.8);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    
+    /* ECG Line */
+    .ecg-container {
+        position: absolute;
+        width: 100%;
+        height: 150px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.2;
+        pointer-events: none;
+    }
+    
+    .ecg-line {
+        stroke: rgba(64, 224, 208, 0.8);
+        stroke-width: 2;
+        fill: none;
+        filter: drop-shadow(0 0 10px rgba(64, 224, 208, 0.5));
+    }
+    
+    .ecg-path {
+        stroke-dasharray: 2000;
+        stroke-dashoffset: 2000;
+        animation: draw-ecg 5s linear infinite;
+    }
+    
+    @keyframes draw-ecg {
+        to {
+            stroke-dashoffset: 0;
+        }
+    }
+    
+    /* Pulse animation for ECG */
+    @keyframes pulse-ecg {
+        0%, 100% {
+            opacity: 0.2;
+        }
+        50% {
+            opacity: 0.35;
+        }
+    }
+    
+    /* DNA Helix */
+    .dna-helix {
+        position: absolute;
+        width: 80px;
+        height: 200px;
+        animation: rotate-dna 20s linear infinite;
+        opacity: 0.15;
+    }
+    
+    @keyframes rotate-dna {
+        from {
+            transform: rotate(0deg) translateX(30px);
+        }
+        to {
+            transform: rotate(360deg) translateX(30px);
+        }
+    }
+    
+    .dna-strand {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+    }
+    
+    .dna-bar {
+        position: absolute;
+        left: 50%;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, 
+            rgba(64, 224, 208, 0.3), 
+            rgba(100, 200, 255, 0.3)
+        );
+        transform-origin: center;
+        box-shadow: 0 0 10px rgba(64, 224, 208, 0.2);
+    }
+    
+    /* Gradient overlay for depth */
+    .gradient-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 30% 50%, 
+            rgba(64, 224, 208, 0.03), 
+            transparent 50%
+        );
+        pointer-events: none;
+    }
+    
+    .login-page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 40px 40px 40px 0px;
+        gap: 150px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* Animated image carousel card */
+    .image-carousel-card {
+        width: 800px;
+        height: 630px;
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        position: relative;
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .image-carousel-card:hover {
+        box-shadow: 0 30px 80px rgba(145, 173, 200, 1);
+    }
+    
+    .carousel-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .carousel-track {
+        display: flex;
+        width: 300%;
+        height: 100%;
+        animation: slideImages 25s ease-in-out infinite;
+        transition: transform 0.8s ease-in-out;
+    }
+    
+    @keyframes slideImages {
+        0%, 28% {
+            transform: translateX(0%);
+        }
+        33%, 61% {
+            transform: translateX(-33.33%);
+        }
+        66%, 94% {
+            transform: translateX(-66.66%);
+        }
+        100% {
+            transform: translateX(0%);
+        }
+    }
+    
+    .carousel-image {
+        width: 33.33%;
+        height: 100%;
+        object-fit: cover;
+        flex-shrink: 0;
+        animation: slowPan 10s ease-in-out infinite alternate;
+    }
+    
+    .image-wrapper {
+        width: 33.33%;
+        height: 100%;
+        position: relative;
+        flex-shrink: 0;
+    }
+    
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: slowPan 10s ease-in-out infinite alternate;
+    }
+    
+    .quote-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 60px 40px;
+        color: white;
+        font-size: 32px;
+        line-height: 1.8;
+        text-align: center;
+        font-style: italic;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    }
+    
+    @keyframes slowPan {
+        0% {
+            transform: scale(1.1) translateX(-2%);
+        }
+        100% {
+            transform: scale(1.1) translateX(2%);
+        }
+    }
+    
+    /* Carousel navigation buttons */
+    .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        transition: all 0.3s ease;
+        box-shadow: none;
+    }
+    
+    .carousel-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: none;
+        transform: translateY(-50%) scale(1.2);
+    }
+    
+    .carousel-btn-left {
+        left: 20px;
+    }
+    
+    .carousel-btn-right {
+        right: 20px;
+    }
+    
+    .carousel-btn i {
+        font-size: 24px;
+        color: #647FBC;
+    }
+    
+    /* Login card */
+    .login-card-wrapper {
+        width: 550px;
+        height: 650px;
+        background: white;
+        border-radius: 25px;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: box-shadow 0.3s ease;
+    }
+    
+    .login-card-wrapper:hover {
+        box-shadow: 0 30px 80px rgba(145, 173, 200, 1);
+    }
+    
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .logo-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+    
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+    }
+    
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
+    
+    .logo-text h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+        line-height: 1;
+    }
+    
+    .logo-text span {
+        font-size: 11px;
+        color: #636e72;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-top: 2px;
+    }
+    
+    .login-header h2 {
+        color: #2c3e50;
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 24px;
+    }
+    
+    .form-label {
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    
+    .form-control, .form-select {
+        border: 1px solid #dfe6e9;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 14px;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        background-color: white;
+        border-color: #647FBC;
+        box-shadow: 0 0 0 3px rgba(100, 127, 188, 0.15);
+    }
+    
+    .help-text {
+        font-size: 12px;
+        color: #636e72;
+        margin-top: 5px;
+    }
+    
+    .remember-forgot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+    }
+    
+    .remember-forgot-row a {
+        color: #647FBC;
+        text-decoration: none;
+        font-size: 14px;
+    }
+    
+    .remember-forgot-row a:hover {
+        text-decoration: underline;
+        color: #5570a8;
+    }
+    
+    .btn-login {
+        background: #647FBC;
+        border: none;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-login:hover {
+        background: #5570a8;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(100, 127, 188, 0.4);
+        color: white;
+    }
+    
+    .register-text {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #636e72;
+    }
+    
+    .register-text a {
+        color: #647FBC;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    
+    .register-text a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Animated Medical Background -->
+<div class="medical-bg">
+    <canvas class="bg-canvas" id="bgCanvas"></canvas>
+    
+    <!-- Gradient overlay -->
+    <div class="gradient-overlay"></div>
+    
+    <!-- Bokeh lights container -->
+    <div id="bokeh-container"></div>
+    
+    <!-- Particles container -->
+    <div id="particles-container"></div>
+    
+    <!-- Medical icons container -->
+    <div id="icons-container"></div>
+    
+    <!-- DNA helixes container -->
+    <div id="dna-container"></div>
+    
+    <!-- ECG Line -->
+    <div class="ecg-container">
+        <svg viewBox="0 0 1200 150" preserveAspectRatio="none" width="100%" height="150">
+            <path class="ecg-line ecg-path" 
+                  d="M0,75 L150,75 L160,75 L165,45 L170,105 L175,75 L185,75 L190,30 L195,75 L300,75 L310,75 L315,45 L320,105 L325,75 L335,75 L340,30 L345,75 L450,75 L460,75 L465,45 L470,105 L475,75 L485,75 L490,30 L495,75 L600,75 L610,75 L615,45 L620,105 L625,75 L635,75 L640,30 L645,75 L750,75 L760,75 L765,45 L770,105 L775,75 L785,75 L790,30 L795,75 L900,75 L910,75 L915,45 L920,105 L925,75 L935,75 L940,30 L945,75 L1050,75 L1060,75 L1065,45 L1070,105 L1075,75 L1085,75 L1090,30 L1095,75 L1200,75">
+            </path>
+        </svg>
+    </div>
+</div>
+
+<div class="login-page-wrapper">
+    <!-- Login Card -->
+    <div class="login-card-wrapper">
+        <div class="login-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    {% include 'logo.html' %}
+                </div>
+                <div class="logo-text">
+                    <h1>BrainScan</h1>
+                    <span>AI DIAGNOSTICS</span>
+                </div>
+            </div>
+            <h2>Login</h2>
+        </div>
+        
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="mb-3">
+                <label for="role" class="form-label">I am a</label>
+                <select class="form-select" id="role" name="role" required onchange="updatePlaceholder()">
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="identifier" class="form-label" id="identifierLabel">Patient</label>
+                <input type="text" class="form-control" id="identifier" name="identifier" 
+                       placeholder="Enter email or patient ID" required>
+                <div class="help-text" id="identifierHelp">
+                    Patients can use email or Patient ID (e.g. PAT-ABC12345)
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+
+            <div class="remember-forgot-row">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember" style="font-size: 14px;">Remember me</label>
+                </div>
+                <a href="{{ url_for('auth.forgot_password') }}">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-login">Login</button>
+            
+            <div class="register-text">
+                New Patient? <a href="{{ url_for('auth.register') }}">Register Here</a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Animated Image Carousel Card -->
+    <div class="image-carousel-card">
+        <button class="carousel-btn carousel-btn-left" onclick="previousImage()">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="carousel-btn carousel-btn-right" onclick="nextImage()">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=800&h=1000&fit=crop" 
+                         alt="Medical Professional 1">
+                    <div class="quote-overlay">
+                        "You are fighting a battle most people can't even imagine,<br>
+                        yet you continue to rise every day with courage.<br>
+                        Your strength is louder than your pain,<br>
+                        and brighter days are waiting for you."
+                    </div>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&h=1000&fit=crop" 
+                         alt="Medical Professional 2">
+                    <div class="quote-overlay">
+                        There is hope,<br>
+                        Even when your<br>
+                        Brain tells you<br>
+                        There isn't
+                    </div>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&h=1000&fit=crop" 
+                         alt="Medical Professional 3">
+                    <div class="quote-overlay">
+                        I am<br>
+                        Fierce.<br>
+                        I am<br>
+                        Strong.<br>
+                        I am a<br>
+                        Brain Tumor<br>
+                        Warrior!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentImageIndex = 0;
+const totalImages = 3;
+const carouselTrack = document.getElementById('carouselTrack');
+
+function updateCarousel() {
+    const translateX = -(currentImageIndex * 33.33);
+    carouselTrack.style.animation = 'none';
+    carouselTrack.style.transform = `translateX(${translateX}%)`;
+}
+
+function nextImage() {
+    currentImageIndex = (currentImageIndex + 1) % totalImages;
+    updateCarousel();
+}
+
+function previousImage() {
+    currentImageIndex = (currentImageIndex - 1 + totalImages) % totalImages;
+    updateCarousel();
+}
+
+function updatePlaceholder() {
+    const role = document.getElementById('role').value;
+    const label = document.getElementById('identifierLabel');
+    const help = document.getElementById('identifierHelp');
+    const input = document.getElementById('identifier');
+    
+    if (role === 'doctor') {
+        label.textContent = 'Doctor';
+        help.textContent = 'Enter your registered email address';
+        input.placeholder = 'doctor@example.com';
+    } else {
+        label.textContent = 'Patient';
+        help.textContent = 'Patients can use email or Patient ID (e.g. PAT-ABC12345)';
+        input.placeholder = 'Enter email or patient ID';
+    }
+}
+
+// Medical Background Animation
+(function() {
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    // Create Bokeh Lights
+    function createBokeh() {
+        const container = document.getElementById('bokeh-container');
+        for (let i = 0; i < 12; i++) {
+            const bokeh = document.createElement('div');
+            bokeh.className = 'bokeh';
+            const size = Math.random() * 200 + 100;
+            bokeh.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                --duration: ${Math.random() * 15 + 10}s;
+                --tx: ${(Math.random() - 0.5) * 150}px;
+                --ty: ${(Math.random() - 0.5) * 150}px;
+                animation-delay: ${Math.random() * 5}s;
+            `;
+            container.appendChild(bokeh);
+        }
+    }
+    
+    // Create Particles
+    function createParticles() {
+        const container = document.getElementById('particles-container');
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.cssText = `
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                --duration: ${Math.random() * 20 + 15}s;
+                --tx: ${(Math.random() - 0.5) * 300}px;
+                --ty: ${(Math.random() - 0.5) * 300}px;
+                animation-delay: ${Math.random() * 10}s;
+            `;
+            container.appendChild(particle);
+        }
+    }
+    
+    // Create Medical Icons (SVG)
+    function createMedicalIcons() {
+        const container = document.getElementById('icons-container');
+        const icons = [
+            // Caduceus
+            { path: 'M12 2L12 22 M8 6L16 18 M16 6L8 18 M12 2C10 2 8 4 8 6 M12 2C14 2 16 4 16 6 M12 22C10 22 8 20 8 18 M12 22C14 22 16 20 16 18', viewBox: '0 0 24 24' },
+            // Heart
+            { path: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z', viewBox: '0 0 24 24' },
+            // Cross
+            { path: 'M12 2v20 M2 12h20', viewBox: '0 0 24 24' },
+            // Pill
+            { path: 'M4.5 19.5l15-15 M8.8 20.7a5 5 0 0 1-7-7l9.9-9.9a5 5 0 0 1 7 7l-9.9 9.9z', viewBox: '0 0 24 24' },
+            // Heartbeat
+            { path: 'M22 12h-4l-3 9L9 3l-3 9H2', viewBox: '0 0 24 24' }
+        ];
+        
+        for (let i = 0; i < 20; i++) {
+            const icon = icons[Math.floor(Math.random() * icons.length)];
+            const iconDiv = document.createElement('div');
+            iconDiv.className = 'medical-icon';
+            const size = Math.random() * 60 + 40;
+            
+            iconDiv.innerHTML = `
+                <svg class="icon-svg" viewBox="${icon.viewBox}" width="${size}" height="${size}">
+                    <path d="${icon.path}" />
+                </svg>
+            `;
+            
+            iconDiv.style.cssText = `
+                left: ${Math.random() * 100}%;
+                top: ${Math.random() * 100}%;
+                --size: ${size}px;
+                --duration: ${Math.random() * 25 + 15}s;
+                --tx: ${(Math.random() - 0.5) * 100}px;
+                --ty: ${(Math.random() - 0.5) * 100}px;
+                --rotate: ${Math.random() * 360}deg;
+                animation-delay: ${Math.random() * 10}s;
+            `;
+            container.appendChild(iconDiv);
+        }
+    }
+    
+    // Create DNA Helixes
+    function createDNA() {
+        const container = document.getElementById('dna-container');
+        for (let d = 0; d < 4; d++) {
+            const dna = document.createElement('div');
+            dna.className = 'dna-helix';
+            dna.style.cssText = `
+                left: ${15 + d * 25}%;
+                top: ${10 + d * 20}%;
+                animation-delay: ${d * 3}s;
+            `;
+            
+            const strand = document.createElement('div');
+            strand.className = 'dna-strand';
+            
+            for (let i = 0; i < 15; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'dna-bar';
+                const angle = (i / 15) * 360;
+                const yPos = (i / 15) * 100;
+                bar.style.cssText = `
+                    top: ${yPos}%;
+                    transform: translateX(-50%) rotate(${angle}deg);
+                `;
+                strand.appendChild(bar);
+            }
+            
+            dna.appendChild(strand);
+            container.appendChild(dna);
+        }
+    }
+    
+    // Canvas Animation
+    let time = 0;
+    function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        time += 0.003;
+        
+        // Gradient waves
+        const gradient = ctx.createRadialGradient(
+            canvas.width / 2 + Math.sin(time) * 150,
+            canvas.height / 2 + Math.cos(time) * 150,
+            0,
+            canvas.width / 2,
+            canvas.height / 2,
+            canvas.width / 1.5
+        );
+        
+        gradient.addColorStop(0, 'rgba(64, 224, 208, 0.08)');
+        gradient.addColorStop(0.5, 'rgba(64, 224, 208, 0.03)');
+        gradient.addColorStop(1, 'transparent');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Connecting lines (parallax effect)
+        ctx.strokeStyle = 'rgba(64, 224, 208, 0.08)';
+        ctx.lineWidth = 1;
+        
+        for (let i = 0; i < 5; i++) {
+            ctx.beginPath();
+            const x1 = (Math.sin(time * 0.5 + i) * 0.4 + 0.5) * canvas.width;
+            const y1 = (Math.cos(time * 0.3 + i) * 0.4 + 0.5) * canvas.height;
+            const x2 = (Math.sin(time * 0.4 + i + 1) * 0.4 + 0.5) * canvas.width;
+            const y2 = (Math.cos(time * 0.35 + i + 1) * 0.4 + 0.5) * canvas.height;
+            
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        }
+        
+        requestAnimationFrame(animateCanvas);
+    }
+    
+    // Initialize
+    createBokeh();
+    createParticles();
+    createMedicalIcons();
+    createDNA();
+    animateCanvas();
+    
+    // Pulse ECG
+    const ecgContainer = document.querySelector('.ecg-container');
+    setInterval(() => {
+        ecgContainer.style.animation = 'pulse-ecg 1.5s ease-in-out';
+        setTimeout(() => {
+            ecgContainer.style.animation = '';
+        }, 1500);
+    }, 3000);
+})();
+</script>
+{% endblock %}

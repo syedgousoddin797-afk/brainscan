@@ -1,0 +1,51 @@
+services:
+  # Flask Web Application
+  - type: web
+    name: brainscan-app
+    env: python
+    region: oregon
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn run:app --bind 0.0.0.0:$PORT"
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGO_URI
+        fromDatabase:
+          name: brainscan-mongodb
+          property: connectionString
+      - key: SMTP_SERVER
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USERNAME
+        sync: false  # Add manually in Render dashboard
+      - key: SMTP_PASSWORD
+        sync: false  # Add manually in Render dashboard
+      - key: SMTP_FROM_EMAIL
+        value: noreply@brainscan.com
+    
+    # Health check endpoint
+    healthCheckPath: /
+    
+  # MongoDB Database
+  - type: pserv
+    name: brainscan-mongodb
+    env: docker
+    dockerfilePath: ./Dockerfile.mongo
+    plan: free
+    disk:
+      name: mongodb-data
+      mountPath: /data/db
+      sizeGB: 1
+
+# Build settings
+buildFilter:
+  paths:
+    - app/**
+    - uploads/**
+    - requirements.txt
+    - run.py
+    - init_db.py

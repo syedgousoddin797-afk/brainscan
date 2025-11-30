@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar hamburger */
+    .navbar {
+        display: none !important;
+    }
+    
+    body {
+        padding-left: 250px;
+        transition: padding-left 0.3s;
+        background-color: #B5A8D5;
+    }
+    
+    /* Sidebar styles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(180deg, #211C84 0%, #4D55CC 100%);
+        padding: 20px 0;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        background-color: white;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .card-title {
+        color: #211C84;
+        font-weight: 600;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        border: none;
+    }
+    
+    .btn-secondary {
+        background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        border: none;
+    }
+    
+    h2, h5 {
+        color: #211C84;
+    }
+    
+    .table {
+        background-color: white;
+    }
+    
+    .sidebar-header {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .sidebar-logo-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-logo-text h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+    }
+    
+    .sidebar-logo-text p {
+        color: rgba(255,255,255,0.8);
+        font-size: 11px;
+        margin: 2px 0 0 0;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar-menu li {
+        margin: 0;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 15px;
+    }
+    
+    .sidebar-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        padding-left: 25px;
+    }
+    
+    .sidebar-menu a.active {
+        background: rgba(255,255,255,0.2);
+        border-left: 4px solid white;
+        padding-left: 16px;
+    }
+    
+    .sidebar-menu a i {
+        margin-right: 12px;
+        font-size: 18px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sidebar-footer a {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .sidebar-footer a:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .sidebar-footer a i {
+        margin-right: 10px;
+    }
+    
+    .patient-info-card {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 20px;
+    }
+    
+    .patient-info-card h3 {
+        color: white;
+        margin-bottom: 20px;
+    }
+    
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    
+    .info-label {
+        font-weight: 600;
+        opacity: 0.9;
+    }
+    
+    .info-value {
+        font-weight: 500;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    
+    .badge-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .badge-reviewed {
+        background: #d1ecf1;
+        color: #0c5460;
+    }
+    
+    .badge-glioma {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .badge-meningioma {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .badge-pituitary {
+        background: #cce5ff;
+        color: #004085;
+    }
+    
+    .badge-notumor {
+        background: #d4edda;
+        color: #155724;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                {% include 'logo.html' %}
+            </div>
+            <div class="sidebar-logo-text">
+                <h3>BrainScan</h3>
+                <p>AI DIAGNOSTICS</p>
+            </div>
+        </div>
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="{{ url_for('doctor.dashboard') }}">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.upload') }}">
+                <i class="bi bi-upload"></i>
+                <span>Upload MRI</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.patients') }}" class="active">
+                <i class="bi bi-people"></i>
+                <span>All Patients</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('patient.history') }}">
+                <i class="bi bi-clock-history"></i>
+                <span>Scan History</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('patient.profile') }}">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <!-- Back Button -->
+            <a href="{{ url_for('doctor.patients') }}" class="btn btn-secondary mb-3">
+                <i class="bi bi-arrow-left me-2"></i>Back to All Patients
+            </a>
+            
+            <h2 class="mb-4">Patient Details</h2>
+            
+            <!-- Patient Information Card -->
+            <div class="patient-info-card">
+                <h3><i class="bi bi-person-circle me-2"></i>{{ patient.get('name', 'Unknown Patient') }}</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <span class="info-label">Patient ID:</span>
+                            <span class="info-value">{{ patient.get('patient_id', 'N/A') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Age:</span>
+                            <span class="info-value">{{ patient.get('age', 'N/A') }} years</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Gender:</span>
+                            <span class="info-value">{{ patient.get('sex', 'N/A') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Date of Birth:</span>
+                            <span class="info-value">{{ patient.get('dob', 'N/A') }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="info-item">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">{{ patient.get('email', 'N/A') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Contact:</span>
+                            <span class="info-value">{{ patient.get('contact', 'N/A') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Appointment Date:</span>
+                            <span class="info-value">{{ patient.get('appointment_date', 'N/A') }}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Registered:</span>
+                            <span class="info-value">{{ patient.get('created_at').strftime('%Y-%m-%d') if patient.get('created_at') else 'N/A' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam History -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-medical me-2"></i>Examination History ({{ exams|length }})
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if exams %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Exam ID</th>
+                                    <th>Date</th>
+                                    <th>Diagnosis</th>
+                                    <th>Confidence</th>
+                                    <th>Tumor Size</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for exam in exams %}
+                                <tr>
+                                    <td><strong>{{ exam.get('exam_id', 'N/A') }}</strong></td>
+                                    <td>{{ exam.get('timestamp').strftime('%Y-%m-%d %H:%M') if exam.get('timestamp') else 'N/A' }}</td>
+                                    <td>
+                                        <span class="badge badge-{{ exam.get('predicted_class', 'notumor').lower().replace(' ', '') }}">
+                                            {{ exam.get('predicted_class', 'Unknown') }}
+                                        </span>
+                                    </td>
+                                    <td>{{ "%.1f"|format(exam.get('confidence', 0) * 100) }}%</td>
+                                    <td>{{ exam.get('tumor_size', 'N/A') }}</td>
+                                    <td>
+                                        {% if exam.get('status') == 'reviewed' %}
+                                            <span class="badge badge-reviewed">
+                                                <i class="bi bi-check-circle me-1"></i>Reviewed
+                                            </span>
+                                        {% else %}
+                                            <span class="badge badge-pending">
+                                                <i class="bi bi-clock me-1"></i>Pending
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('doctor.result', exam_id=exam.get('exam_id', '')) }}" 
+                                           class="btn btn-sm btn-primary">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                        <a href="{{ url_for('doctor.download_pdf', exam_id=exam.get('exam_id', '')) }}" 
+                                           class="btn btn-sm btn-success">
+                                            <i class="bi bi-download"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox" style="font-size: 60px; color: #B5A8D5;"></i>
+                        <h5 class="mt-3">No Examinations Yet</h5>
+                        <p class="text-muted">Upload an MRI scan for this patient to start diagnosis</p>
+                        <a href="{{ url_for('doctor.upload') }}" class="btn btn-primary">
+                            <i class="bi bi-upload me-2"></i>Upload MRI Scan
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,345 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* Hide navbar hamburger */
+    .navbar {
+        display: none !important;
+    }
+    
+    body {
+        padding-left: 250px;
+        transition: padding-left 0.3s;
+        background-color: #B5A8D5;
+    }
+    
+    /* Sidebar styles */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 250px;
+        background: linear-gradient(180deg, #211C84 0%, #4D55CC 100%);
+        padding: 20px 0;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 1000;
+        overflow-y: auto;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        background-color: white;
+    }
+    
+    .card:hover {
+        box-shadow: 0 4px 16px rgba(77, 85, 204, 0.15);
+        transform: translateY(-2px);
+    }
+    
+    .card-title {
+        color: #211C84;
+        font-weight: 600;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+    }
+    
+    .card-header h5 {
+        color: white !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-info {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        border: none;
+    }
+    
+    h2, h5 {
+        color: #211C84;
+    }
+    
+    .table {
+        background-color: white;
+    }
+    
+    .sidebar-header {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        margin-bottom: 20px;
+    }
+    
+    .sidebar-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    
+    .sidebar-logo-icon {
+        width: 45px;
+        height: 45px;
+        flex-shrink: 0;
+    }
+    
+    .sidebar-logo-text h3 {
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0;
+    }
+    
+    .sidebar-logo-text p {
+        color: rgba(255,255,255,0.8);
+        font-size: 11px;
+        margin: 2px 0 0 0;
+        letter-spacing: 1.2px;
+        font-weight: 600;
+    }
+    
+    .sidebar-menu {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar-menu li {
+        margin: 0;
+    }
+    
+    .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        padding: 15px 20px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        transition: all 0.3s;
+        font-size: 15px;
+    }
+    
+    .sidebar-menu a:hover {
+        background: rgba(255,255,255,0.1);
+        padding-left: 25px;
+    }
+    
+    .sidebar-menu a.active {
+        background: rgba(255,255,255,0.2);
+        border-left: 4px solid white;
+        padding-left: 16px;
+    }
+    
+    .sidebar-menu a i {
+        margin-right: 12px;
+        font-size: 18px;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .sidebar-footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sidebar-footer a {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        color: rgba(255,255,255,0.9);
+        text-decoration: none;
+        background: rgba(255,255,255,0.1);
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .sidebar-footer a:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .sidebar-footer a i {
+        margin-right: 10px;
+    }
+    
+    .search-box {
+        margin-bottom: 20px;
+    }
+    
+    .search-box input {
+        border-radius: 10px;
+        border: 1px solid #dfe6e9;
+        padding: 12px 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                {% include 'logo.html' %}
+            </div>
+            <div class="sidebar-logo-text">
+                <h3>BrainScan</h3>
+                <p>AI DIAGNOSTICS</p>
+            </div>
+        </div>
+    </div>
+    
+    <ul class="sidebar-menu">
+        <li>
+            <a href="{{ url_for('doctor.dashboard') }}">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.upload') }}">
+                <i class="bi bi-upload"></i>
+                <span>Upload MRI</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.patients') }}" class="active">
+                <i class="bi bi-people"></i>
+                <span>All Patients</span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('doctor.profile') }}">
+                <i class="bi bi-person-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </li>
+    </ul>
+    
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">All Patients</h2>
+            
+            <!-- Search Box -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="search-box">
+                        <input type="text" class="form-control" id="searchInput" 
+                               placeholder="Search by Patient ID, Name, Email, or Contact..." 
+                               onkeyup="filterPatients()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patients Table -->
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-people me-2"></i>Patient Records ({{ patients|length }})
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if patients %}
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="patientsTable">
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+                                    <th>DOB</th>
+                                    <th>Registered</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for patient in patients %}
+                                <tr>
+                                    <td><strong>{{ patient.get('patient_id', 'N/A') }}</strong></td>
+                                    <td>{{ patient.get('name', 'Unknown') }}</td>
+                                    <td>{{ patient.get('age', 'N/A') }}</td>
+                                    <td>{{ patient.get('sex', 'N/A') }}</td>
+                                    <td>{{ patient.get('email', 'N/A') }}</td>
+                                    <td>{{ patient.get('contact', 'N/A') }}</td>
+                                    <td>{{ patient.get('dob', 'N/A') }}</td>
+                                    <td>{{ patient.get('created_at').strftime('%Y-%m-%d') if patient.get('created_at') else 'N/A' }}</td>
+                                    <td>
+                                        <a href="{{ url_for('doctor.patient_detail', patient_id=patient.get('patient_id', '')) }}" 
+                                           class="btn btn-sm btn-info text-white">
+                                            <i class="bi bi-person-lines-fill"></i> Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-person-plus" style="font-size: 60px; color: #B5A8D5;"></i>
+                        <h5 class="mt-3">No Patients Registered</h5>
+                        <p class="text-muted">Patients can register through the registration page</p>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">
+                            <i class="bi bi-person-plus me-2"></i>Register New Patient
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function filterPatients() {
+    const input = document.getElementById('searchInput');
+    const filter = input.value.toUpperCase();
+    const table = document.getElementById('patientsTable');
+    const tr = table.getElementsByTagName('tr');
+    
+    for (let i = 1; i < tr.length; i++) {
+        let found = false;
+        const td = tr[i].getElementsByTagName('td');
+        
+        for (let j = 0; j < td.length - 1; j++) {
+            if (td[j]) {
+                const txtValue = td[j].textContent || td[j].innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    found = true;
+                    break;
+                }
+            }
+        }
+        
+        tr[i].style.display = found ? '' : 'none';
+    }
+}
+</script>
+{% endblock %}

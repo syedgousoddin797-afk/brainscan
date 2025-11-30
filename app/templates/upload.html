@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .navbar {
+        display: none !important;
+    }
+    footer {
+        display: none !important;
+    }
+    body {
+        padding-top: 70px !important;
+        background-color: #B5A8D5;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+    }
+    
+    .card:hover {
+        box-shadow: 0 8px 24px rgba(77, 85, 204, 0.25);
+        transform: translateY(-4px);
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        border: none !important;
+        color: white !important;
+        border-radius: 12px 12px 0 0 !important;
+    }
+    
+    .card-header h3 {
+        color: white !important;
+        margin: 0;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-secondary {
+        background-color: #B5A8D5;
+        border: none;
+        color: white;
+        transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #7A73D1;
+        transform: translateY(-2px);
+    }
+    
+    .form-label {
+        color: #211C84;
+        font-weight: 500;
+    }
+    
+    .form-select:focus,
+    .form-control:focus {
+        border-color: #4D55CC;
+        box-shadow: 0 0 0 0.25rem rgba(77, 85, 204, 0.25);
+    }
+    
+    h3, h4, h5 {
+        color: #211C84;
+    }
+    
+    .alert-info {
+        background-color: #B5A8D5;
+        border-color: #B5A8D5;
+        color: #211C84;
+    }
+    
+    .page-logo {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+    }
+    
+    .page-logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .page-logo-text h3 {
+        color: #211C84;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+    }
+    
+    .page-logo-text span {
+        color: #4D55CC;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-logo">
+    <div class="page-logo-icon">
+        {% include 'logo.html' %}
+    </div>
+    <div class="page-logo-text">
+        <h3>BrainScan</h3>
+        <span>AI DIAGNOSTICS</span>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Upload MRI Image</h3>
+                </div>
+                <div class="card-body">
+                    {% if not is_patient %}
+                    <!-- Doctor view: select patient -->
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="patient_id" class="form-label">Select Patient</label>
+                            <select class="form-select" id="patient_id" name="patient_id" required>
+                                <option value="">Choose a patient...</option>
+                                {% for patient in patients %}
+                                <option value="{{ patient.patient_id }}">{{ patient.name }} ({{ patient.patient_id }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mri_image" class="form-label">MRI Image</label>
+                            <input class="form-control" type="file" id="mri_image" name="mri_image" accept="image/*" required>
+                            <div class="form-text">Accepted formats: PNG, JPG, JPEG</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload & Analyze</button>
+                        <a href="{{ url_for('doctor.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                    {% else %}
+                    <!-- Patient view: self-upload -->
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="mri_image" class="form-label">MRI Image</label>
+                            <input class="form-control" type="file" id="mri_image" name="mri_image" accept="image/*" required>
+                            <div class="form-text">Accepted formats: PNG, JPG, JPEG</div>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> This analysis is for informational purposes only. Please consult with a doctor for proper medical diagnosis.
+                        </div>
+                        <button type="submit" class="btn btn-primary">Upload & Analyze</button>
+                        <a href="{{ url_for('patient.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

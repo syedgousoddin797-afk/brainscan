@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .navbar {
+        display: none !important;
+    }
+    footer {
+        display: none !important;
+    }
+    body {
+        background-color: #B5A8D5;
+        padding-top: 20px;
+    }
+    
+    .page-logo {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+    }
+    
+    .page-logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .page-logo-text h3 {
+        color: #211C84;
+        font-size: 20px;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1;
+    }
+    
+    .page-logo-text span {
+        color: #4D55CC;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(33, 28, 132, 0.15);
+        margin-bottom: 25px;
+    }
+    
+    .card-header {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%) !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 12px 12px 0 0 !important;
+        padding: 20px;
+    }
+    
+    .card-header h3 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 24px;
+    }
+    
+    .card-body {
+        padding: 30px;
+    }
+    
+    h5 {
+        color: #211C84;
+        font-weight: 600;
+        margin-bottom: 15px;
+        border-bottom: 2px solid #B5A8D5;
+        padding-bottom: 8px;
+    }
+    
+    .table th {
+        color: #4D55CC;
+        font-weight: 600;
+        border: none;
+        padding: 8px 12px;
+    }
+    
+    .table td {
+        color: #333;
+        border: none;
+        padding: 8px 12px;
+    }
+    
+    .alert-danger {
+        background-color: rgba(220, 53, 69, 0.1);
+        border: 2px solid #dc3545;
+        color: #721c24;
+    }
+    
+    .alert-success {
+        background-color: rgba(40, 167, 69, 0.1);
+        border: 2px solid #28a745;
+        color: #155724;
+    }
+    
+    .alert-info {
+        background-color: rgba(122, 115, 209, 0.15);
+        border: 2px solid #7A73D1;
+        color: #211C84;
+    }
+    
+    .alert-warning {
+        background-color: rgba(255, 193, 7, 0.1);
+        border: 2px solid #ffc107;
+        color: #856404;
+    }
+    
+    .alert-heading {
+        color: inherit;
+        font-weight: 700;
+    }
+    
+    .badge {
+        padding: 6px 12px;
+        font-weight: 600;
+    }
+    
+    .progress {
+        height: 30px;
+        border-radius: 8px;
+        background-color: #e9ecef;
+    }
+    
+    .progress-bar {
+        font-weight: 600;
+        line-height: 30px;
+    }
+    
+    .bg-success {
+        background-color: #4D55CC !important;
+    }
+    
+    .bg-warning {
+        background-color: #7A73D1 !important;
+    }
+    
+    .bg-secondary {
+        background-color: #B5A8D5 !important;
+    }
+    
+    .border {
+        border: 3px solid #7A73D1 !important;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        border: none;
+        padding: 10px 20px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(77, 85, 204, 0.4);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        border: none;
+        padding: 10px 20px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(33, 28, 132, 0.4);
+    }
+    
+    .btn-secondary {
+        background-color: #7A73D1;
+        border: none;
+        padding: 10px 20px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #4D55CC;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(122, 115, 209, 0.4);
+    }
+    
+    .form-control {
+        border: 2px solid #B5A8D5;
+        border-radius: 8px;
+    }
+    
+    .form-control:focus {
+        border-color: #4D55CC;
+        box-shadow: 0 0 0 0.25rem rgba(77, 85, 204, 0.25);
+    }
+    
+    .img-fluid {
+        border-radius: 12px;
+        transition: all 0.3s;
+    }
+    
+    .img-fluid:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 24px rgba(33, 28, 132, 0.2);
+    }
+    
+    .text-muted {
+        color: #666 !important;
+    }
+    
+    .back-button {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: linear-gradient(135deg, #211C84 0%, #4D55CC 100%);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s;
+        box-shadow: 0 2px 8px rgba(33, 28, 132, 0.3);
+        z-index: 1000;
+    }
+    
+    .back-button:hover {
+        background: linear-gradient(135deg, #4D55CC 0%, #7A73D1 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(33, 28, 132, 0.4);
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if is_doctor %}
+<a href="{{ url_for('doctor.dashboard') }}" class="back-button">
+    <i class="bi bi-arrow-left"></i>
+    <span>Back to Dashboard</span>
+</a>
+{% else %}
+<a href="{{ url_for('patient.dashboard') }}" class="back-button">
+    <i class="bi bi-arrow-left"></i>
+    <span>Back to Dashboard</span>
+</a>
+{% endif %}
+
+<div class="page-logo">
+    <div class="page-logo-icon">
+        {% include 'logo.html' %}
+    </div>
+    <div class="page-logo-text">
+        <h3>BrainScan</h3>
+        <span>AI DIAGNOSTICS</span>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h3 class="mb-0">MRI Analysis Result</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Patient Information -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Patient Information</h5>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th>Patient ID:</th>
+                                    <td>{{ patient.patient_id }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Name:</th>
+                                    <td>{{ patient.name }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Age:</th>
+                                    <td>{{ patient.age }} years</td>
+                                </tr>
+                                <tr>
+                                    <th>Sex:</th>
+                                    <td>{{ patient.sex }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Exam Information</h5>
+                            <table class="table table-sm">
+                                <tr>
+                                    <th>Exam ID:</th>
+                                    <td>{{ exam.exam_id }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Date:</th>
+                                    <td>{{ exam.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Status:</th>
+                                    <td>
+                                        <span class="badge bg-{{ 'success' if exam.status == 'completed' or exam.status == 'reviewed' else 'info' if exam.status == 'awaiting_review' else 'warning' }}">
+                                            {{ exam.status.replace('_', ' ').title() }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% if exam.doctor_id %}
+                                <tr>
+                                    <th>Doctor:</th>
+                                    <td>{{ exam.doctor_id }}</td>
+                                </tr>
+                                {% endif %}
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Results -->
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5>Analysis Results</h5>
+                            <div class="alert alert-{{ 'danger' if exam.tumor_type != 'no_tumor' else 'success' }}">
+                                <h4 class="alert-heading">Detected Tumor Type: {{ exam.tumor_type.replace('_', ' ').title() }}</h4>
+                                <p class="mb-0">Confidence: <strong>{{ exam.confidence }}%</strong></p>
+                                {% if exam.tumor_size %}
+                                <p class="mb-0">Estimated Size: <strong>{{ exam.tumor_size }}</strong></p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Probability Distribution -->
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5>Probability Distribution</h5>
+                            {% for tumor_class, prob in exam.all_probabilities.items() %}
+                            <div class="mb-2">
+                                <label>{{ tumor_class.replace('_', ' ').title() }}</label>
+                                <div class="progress">
+                                    <div class="progress-bar bg-{{ 'success' if prob > 70 else 'warning' if prob > 40 else 'secondary' }}" 
+                                         role="progressbar" 
+                                         style="width: {{ prob }}%"
+                                         aria-valuenow="{{ prob }}" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100">
+                                        {{ "%.2f"|format(prob) }}%
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Images -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h5>Original MRI</h5>
+                            <img src="/uploads/images/{{ exam.image_path.split('\\')[-1].split('/')[-1] }}" 
+                                 class="img-fluid rounded border" 
+                                 alt="Original MRI"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'%3E%3Crect fill=\'%23ddd\' width=\'400\' height=\'400\'/%3E%3Ctext fill=\'%23999\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\'%3EImage not found%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Grad-CAM Heatmap</h5>
+                            <img src="/uploads/heatmaps/{{ exam.heatmap_path.split('\\')[-1].split('/')[-1] }}" 
+                                 class="img-fluid rounded border" 
+                                 alt="Heatmap"
+                                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'%3E%3Crect fill=\'%23ddd\' width=\'400\' height=\'400\'/%3E%3Ctext fill=\'%23999\' x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\'%3EHeatmap not found%3C/text%3E%3C/svg%3E';">
+                            <small class="text-muted d-block mt-2">Red areas indicate regions of interest for tumor detection</small>
+                        </div>
+                    </div>
+
+                    {% if is_doctor %}
+                    <!-- Doctor's Notes Section -->
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5>Doctor's Notes</h5>
+                            <form method="post" action="{{ url_for('doctor.add_notes', exam_id=exam.exam_id) }}">
+                                <div class="mb-3">
+                                    <textarea class="form-control" name="doctor_notes" rows="4" placeholder="Add your notes here...">{{ exam.doctor_notes }}</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Notes</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% else %}
+                    <!-- Display doctor's notes for patient -->
+                    {% if exam.doctor_notes %}
+                    <div class="row mb-4">
+                        <div class="col-md-12">
+                            <h5>Doctor's Notes</h5>
+                            <div class="alert alert-info">
+                                {{ exam.doctor_notes }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endif %}
+
+                    <!-- Disclaimer -->
+                    <div class="alert alert-warning">
+                        <strong>Disclaimer:</strong> This analysis is generated by an AI model and should be used for screening purposes only. 
+                        Please consult with a qualified medical professional for accurate diagnosis and treatment recommendations.
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-2">
+                        {% if is_doctor %}
+                        <a href="{{ url_for('doctor.download_pdf', exam_id=exam.exam_id) }}" class="btn btn-success">
+                            <i class="bi bi-download"></i> Download PDF Report
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('patient.download_pdf', exam_id=exam.exam_id) }}" class="btn btn-success">
+                            <i class="bi bi-download"></i> Download PDF Report
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
