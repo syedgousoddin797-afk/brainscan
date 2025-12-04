@@ -43,7 +43,27 @@ def profile():
     db = get_db()
     patient = db.users.find_one({"patient_id": current_user.patient_id})
     
-    return render_template("profile.html", patient=patient)
+    # Get total scans count
+    total_scans = db.exams.count_documents({"patient_id": current_user.patient_id})
+    
+    # Add total_scans to patient data
+    if patient:
+        patient['total_scans'] = total_scans
+    
+    # Clinic information
+    clinic_info = {
+        'clinic_name': 'BrainScan AI Diagnostics Center',
+        'clinic_address': '123 Medical Plaza, Healthcare District',
+        'clinic_phone': '+1 (555) 123-4567',
+        'clinic_email': 'info@brainscan-ai.com'
+    }
+    
+    return render_template("profile.html", 
+                         patient=patient,
+                         clinic_name=clinic_info['clinic_name'],
+                         clinic_address=clinic_info['clinic_address'],
+                         clinic_phone=clinic_info['clinic_phone'],
+                         clinic_email=clinic_info['clinic_email'])
 
 @patient_bp.route('/history')
 @patient_required
@@ -95,7 +115,7 @@ def upload():
                 "doctor_id": None,  # Self-uploaded
                 "timestamp": datetime.utcnow(),
                 "tumor_type": class_name,
-                "confidence": round(confidence, 2),
+                "confidence": round(confidence * 100, 2),
                 "tumor_size": tumor_size,
                 "image_path": image_path,
                 "heatmap_path": heatmap_path,

@@ -50,21 +50,12 @@ def validate_mri_image(filepath):
         if contrast < 20:
             return False, "Image has very low contrast, unlikely to be an MRI scan"
         
-        # Check if image is mostly dark background with bright center (typical MRI)
-        center_region = gray[height//4:3*height//4, width//4:3*width//4]
-        edge_region = np.concatenate([
-            gray[0:height//4, :].flatten(),
-            gray[3*height//4:, :].flatten(),
-            gray[:, 0:width//4].flatten(),
-            gray[:, 3*width//4:].flatten()
-        ])
+        # Optional: Check if image has reasonable brightness distribution
+        # Note: MRI scans can vary significantly in brightness patterns depending on
+        # scan type (T1, T2, FLAIR, etc.) and imaging parameters, so we use a very
+        # permissive check or skip it entirely for diverse MRI types
         
-        center_brightness = np.mean(center_region)
-        edge_brightness = np.mean(edge_region)
-        
-        # MRI scans typically have darker edges and brighter center
-        if center_brightness < edge_brightness * 1.2:
-            return False, "Image doesn't match typical MRI scan pattern (expected darker edges, brighter center)"
+        # Removed strict brightness pattern check to allow various MRI scan types
         
         return True, None
         

@@ -32,6 +32,7 @@ with app.app_context():
             "qualifications": "MD, MBBS, Board Certified Neurologist",
             "profile_picture": "",
             "created_at": datetime.utcnow(),
+            "last_login": None,
             "otp": None,
             "otp_expiry": None
         })
@@ -55,6 +56,7 @@ with app.app_context():
             "contact": "+1-555-0100",
             "appointment_date": "2025-12-01",
             "created_at": datetime.utcnow(),
+            "last_login": None,
             "otp": None,
             "otp_expiry": None
         })

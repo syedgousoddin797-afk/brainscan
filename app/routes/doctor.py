@@ -118,7 +118,7 @@ def upload():
                 "doctor_id": current_user.email,
                 "timestamp": datetime.utcnow(),
                 "tumor_type": class_name,
-                "confidence": round(confidence, 2),
+                "confidence": round(confidence * 100, 2),
                 "tumor_size": tumor_size,
                 "image_path": image_path,
                 "heatmap_path": heatmap_path,
@@ -229,7 +229,7 @@ def profile():
     # Get statistics
     total_patients = db.users.count_documents({"role": "patient"})
     total_exams = db.exams.count_documents({})
-    pending_exams = db.exams.count_documents({"status": "pending"})
+    pending_exams = db.exams.count_documents({"status": "awaiting_review"})
     reviewed_exams = db.exams.count_documents({"status": "reviewed"})
     
     return render_template("doctor_profile.html", 

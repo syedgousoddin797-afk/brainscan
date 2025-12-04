@@ -39,6 +39,12 @@ def login():
             flash("Invalid credentials", "danger")
             return redirect(url_for("auth.login"))
         
+        # Update last login time
+        db.users.update_one(
+            {"_id": user["_id"]},
+            {"$set": {"last_login": datetime.utcnow()}}
+        )
+        
         # Create User object and login
         user_obj = User(user)
         login_user(user_obj)
@@ -93,6 +99,7 @@ def register():
             "contact": contact,
             "appointment_date": appointment_date,
             "created_at": datetime.utcnow(),
+            "last_login": None,
             "otp": None,
             "otp_expiry": None
         }
