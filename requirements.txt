@@ -4,7 +4,7 @@ torch==2.6.0
 torchvision==0.21.0
 flask-login==0.6.3
 python-dotenv==1.0.0
-pydantic==2.5.0
+pydantic==2.10.5
 Pillow==11.0.0
 numpy==1.26.4
 opencv-python-headless==4.8.1.78
